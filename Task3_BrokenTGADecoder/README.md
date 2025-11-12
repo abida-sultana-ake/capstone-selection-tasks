@@ -18,9 +18,9 @@ Fixed by correctly calculating pixel count and reading all bytes based on width 
 
 ## 2. What "garbage" code did you identify, and why did you remove it?
 
-- **SHA1 Hash Check Function (`verifyHeaderIntegrity`)** – Irrelevant to TGA decoding; removed for clarity.
-- **Unused Imports (`bytes`, `crypto/sha1`)** – Only used by the removed hash code; deleted.
-- **Fake Footer Struct (`TGAFooter`)** – Not part of basic TGA decoding; removed to simplify logic.
+- **SHA1 Hash Check Function (`verifyHeaderIntegrity`)** for irrelevant to TGA decoding, removed for clarity.
+- **Unused Imports (`bytes`, `crypto/sha1`)** for only used by the removed hash code deleted.
+- **Fake Footer Struct (`TGAFooter`)** for not part of basic TGA decoding, removed to simplify logic.
 
 These parts were distractions, not functional bugs, so removing them made the code cleaner and easier to understand.
 
@@ -28,9 +28,9 @@ These parts were distractions, not functional bugs, so removing them made the co
 
 ## 3. How did you find the real bugs?
 
-- **Debugging by Execution:** Ran the code and observed actual error messages (EOF, file not found).
-- **Checking TGA Specification:** Verified correct endianness and pixel data layout from TGA format documentation.
-- **Incremental Testing:** Created a minimal `.tga` file, printed header values, and validated correct decoding step-by-step.
+- Debugging by execution , I ran the code and observed actual error messages (EOF, file not found).
+- Checking TGA specification, I verified correct endianness and pixel data layout from TGA format documentation.
+- Incremental testing, I created a minimal `.tga` file, printed header values, and validated correct decoding step by step.
 
 ---
 
